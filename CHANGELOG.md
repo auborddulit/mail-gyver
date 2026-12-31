@@ -20,6 +20,7 @@ Un nouveau look, aux couleurs des autres applis d'auborddulit.
 - L'aide du port et l'alerte sur les pièces jointes trop lourdes n'inversent plus leurs deux valeurs.
 - Les onglets vides (Brouillons, À envoyer, Envoyés) ont la même forme, avec un bouton « Écrire un mail ».
 - **Grande taille de texte** : tous les écrans ont été vérifiés à 200 %, en français et en anglais. L'adresse « À » garde toute sa largeur, le choix du chiffrement et « Enrichi · Simple » passent en colonne, l'expéditeur et les identités ne débordent plus.
+- Nouvelle icône : le même dessin au trait, sur fond lavande, dans le style commun à toutes mes applis.
 
 ### English
 
@@ -39,6 +40,7 @@ A new look, matching auborddulit's other apps.
 - The port hint and the warning about heavy attachments no longer swap their two values.
 - Empty tabs (Drafts, To send, Sent) share one look, with a "Write a mail" button.
 - **Large text**: every screen was checked at 200 %, in French and English. The "To" address keeps its full width, the encryption and "Rich · Plain" choices stack up, and the sender and identities no longer overflow.
+- New icon: the same line drawing, on a lavender background, in the style shared by all my apps.
 
 ## 0.2 — décembre 2026
 

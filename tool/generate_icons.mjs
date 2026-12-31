@@ -25,14 +25,16 @@ const { chromium } = require('playwright');
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const RES = join(ROOT, 'android/app/src/main/res');
 
-// Sarcelle, l'accent par défaut du kit graphisme (thème clair).
-const FOND = '#0F6E66';
+// Lavande et encre : les couleurs de l'icône, fixées par le guide du kit graphisme (§ 2).
+const FOND = '#9D92FF';
+const ENCRE = '#14181A';
 // Sur l'icône d'appli, le trait est un peu plus épais que sur le dessin
 // Arcticons, pour rester lisible sur l'écran d'accueil.
-const TRAIT = 1.5;
-// Centre du dessin et hauteur occupée, en unités du dessin (48 × 48).
-const CENTRE = [24, 26.5];
-const HAUTEUR = 38;
+const TRAIT = 1.6;
+// Centre du dessin, en unités du dessin (48 × 48), et agrandissement commun à
+// toutes les applis (outils/icones.py du kit graphisme).
+const CENTRE = [24, 24];
+const ECHELLE = 1.25;
 
 const svg = readFileSync(join(ROOT, 'branding/arcticons/mailgyver.svg'), 'utf8');
 
@@ -52,7 +54,7 @@ function ecrire(chemin, contenu) {
 
 // --- Icône adaptative (Android 8 et plus) -------------------------------
 // Toile de 108 dp ; le dessin tient dans la zone sûre de 66 dp.
-const echelle = 58 / HAUTEUR;
+const echelle = ECHELLE;
 const tx = 54 - CENTRE[0] * echelle;
 const ty = 54 - CENTRE[1] * echelle;
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -71,7 +73,7 @@ ecrire(join(RES, 'drawable/ic_launcher_foreground.xml'), `<?xml version="1.0" en
         android:translateY="${r2(ty)}">
 ${traces.map((d) => `        <path
             android:pathData="${d}"
-            android:strokeColor="#FFFFFF"
+            android:strokeColor="${ENCRE}"
             android:strokeWidth="${TRAIT}"
             android:strokeLineCap="round"
             android:strokeLineJoin="round" />`).join('\n')}
@@ -94,12 +96,12 @@ ecrire(join(RES, 'values/ic_launcher_background.xml'), `<?xml version="1.0" enco
 `);
 
 // --- Images PNG ---------------------------------------------------------
-// Carré aux coins arrondis, fond Sarcelle, dessin centré.
-const cote = HAUTEUR / 0.66;
+// Carré aux coins arrondis, fond Lavande, dessin centré.
+const cote = 72 / ECHELLE;
 const vb = [CENTRE[0] - cote / 2, CENTRE[1] - cote / 2, cote, cote].map(r2).join(' ');
 const image = (px) => `<svg xmlns="http://www.w3.org/2000/svg" width="${px}" height="${px}" viewBox="${vb}">
 <rect x="${r2(CENTRE[0] - cote / 2)}" y="${r2(CENTRE[1] - cote / 2)}" width="${r2(cote)}" height="${r2(cote)}" rx="${r2(cote * 0.22)}" fill="${FOND}"/>
-${traces.map((d) => `<path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${TRAIT}" stroke-linecap="round" stroke-linejoin="round"/>`).join('\n')}
+${traces.map((d) => `<path d="${d}" fill="none" stroke="${ENCRE}" stroke-width="${TRAIT}" stroke-linecap="round" stroke-linejoin="round"/>`).join('\n')}
 </svg>`;
 
 const sorties = [
